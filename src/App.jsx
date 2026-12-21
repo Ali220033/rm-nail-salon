@@ -3135,6 +3135,19 @@ function Footer({ navigate, showBooking = true }) {
           ))}{"."}
         </div>
 
+        <div className="footer-seo-partner" aria-label="Our SEO partner">
+          <div className="footer-seo-brand">
+            <span>Our SEO Partner</span>
+            <a href="https://usalocalseo.com/" target="_blank" rel="noopener noreferrer">
+              USA Local SEO <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <p>Need SEO for your business?</p>
+          <a className="footer-seo-contact" href="https://usalocalseo.com/" target="_blank" rel="noopener noreferrer">
+            Talk to the team <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+
         <div className="footer-bottom">
           <span>© 2026 RM Nail Salon. All Rights Reserved.</span>
           <div>
