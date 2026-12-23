@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { SiteAnalytics } from "./SiteAnalytics.jsx";
 import {
   LazyMotion,
   MotionConfig,
@@ -589,6 +590,7 @@ export function App({ initialPath = "/" }) {
       <LazyMotion features={domAnimation} strict>
         <div className="lux-site">
           <SeoHead route={route} />
+          <SiteAnalytics route={route} />
           <a className="skip-link" href="#main-content">Skip to main content</a>
           <Nav compact={navCompact} route={route} navigate={navigate} />
           <main id="main-content" tabIndex={-1} key={route}>{page}</main>
@@ -2972,6 +2974,11 @@ function PrivacyPolicyPage() {
         essential cookies only, advertising and analytics storage remain disabled where supported by Google consent
         mode.
       </p>
+      <p>
+        With your optional measurement consent, Vercel Web Analytics records page views and visitor statistics
+        without analytics cookies. We remove query strings and fragments from recorded page URLs.
+        Use Cookie Settings in the footer to change your choice at any time.
+      </p>
       <h2>How We Use Information</h2>
       <p>
         We use contact information to answer questions, help with booking, provide directions, improve the website, and
@@ -3247,6 +3254,7 @@ function CookieBanner() {
       });
     }
     setChoice(value);
+    window.dispatchEvent(new CustomEvent("rm-consent-changed", { detail: value }));
   };
 
   if (choice === null || choice) return null;
@@ -3255,7 +3263,7 @@ function CookieBanner() {
     <div className="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie preferences">
       <div>
         <p>
-          Optional cookies measure booking and direction clicks. <a href="/privacy-policy">Privacy Policy</a>
+          Optional measurement helps us understand page visits, booking and direction clicks. <a href="/privacy-policy">Privacy Policy</a>
         </p>
       </div>
       <div className="cookie-actions">
