@@ -284,6 +284,12 @@
 .footer-editorial .footer-bottom > span { color: #afbec5; font-size: 0.83rem; justify-self: start; line-height: 1.6; }
 .footer-editorial .footer-bottom > div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .footer-editorial .footer-bottom a { align-items: center; color: #ced9dd; display: inline-flex; font-size: 0.875rem; line-height: 1.4; min-height: 44px; }
+.footer-editorial .footer-cookie-settings {
+  background: none; border: 0; color: #ced9dd; cursor: pointer;
+  font: inherit; font-size: 0.875rem; line-height: 1.4; min-height: 44px; padding: 0; text-align: left;
+}
+.footer-editorial .footer-cookie-settings:hover { color: #a4e5ec; }
+.footer-editorial .footer-cookie-settings:focus-visible { outline: 2px solid #91dce5; outline-offset: 3px; }
 .footer-editorial a { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
 .footer-editorial a:hover { color: #a4e5ec; }
 .footer-editorial a:focus-visible { border-radius: 4px; outline: 2px solid #91dce5; outline-offset: 3px; }

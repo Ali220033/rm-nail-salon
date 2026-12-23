@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   LazyMotion,
   MotionConfig,
@@ -593,12 +594,39 @@ export function App({ initialPath = "/" }) {
           <main id="main-content" tabIndex={-1} key={route}>{page}</main>
           <Footer navigate={navigate} />
           <FloatingBookNow />
-          {selectedGallery && <Suspense fallback={<div className="sr-only" role="status">Opening photo gallery…</div>}><GalleryViewer items={galleryItems} initialIndex={selectedGallery.index} onClose={() => setSelectedGallery(null)} /></Suspense>}
+          {selectedGallery && <GalleryBoundary onClose={() => setSelectedGallery(null)}><Suspense fallback={<GalleryStatus onClose={() => setSelectedGallery(null)} />}><GalleryViewer items={galleryItems} initialIndex={selectedGallery.index} onClose={() => setSelectedGallery(null)} /></Suspense></GalleryBoundary>}
           <CookieBanner />
         </div>
       </LazyMotion>
     </MotionConfig>
   );
+}
+
+function GalleryStatus({ onClose, failed = false }) {
+  const button = useRef(null);
+  useEffect(() => {
+    const previous = document.activeElement;
+    const root = document.getElementById("root");
+    const wasInert = root.inert;
+    root.inert = true;
+    button.current?.focus();
+    const escape = event => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "Tab") { event.preventDefault(); button.current?.focus(); }
+    };
+    document.addEventListener("keydown", escape);
+    return () => { root.inert = wasInert; document.removeEventListener("keydown", escape); previous?.focus(); };
+  }, [onClose]);
+  return createPortal(<div className="gallery-status" role="dialog" aria-modal="true" aria-label={failed ? "Gallery unavailable" : "Opening gallery"}>
+    <div><p role={failed ? "alert" : "status"}>{failed ? "The gallery could not load. Close it and refresh the page to try again." : "Opening photo gallery…"}</p>
+      <button ref={button} type="button" onClick={onClose}>Close gallery</button></div>
+  </div>, document.body);
+}
+
+class GalleryBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <GalleryStatus failed onClose={this.props.onClose} /> : this.props.children; }
 }
 
 function Loader() {
@@ -3164,6 +3192,7 @@ function Footer({ navigate, showBooking = true }) {
               Journal
             </RouteLink>
             <a href={`mailto:${siteConfig.email}`}>Email</a>
+            <button className="footer-cookie-settings" type="button" onClick={() => window.dispatchEvent(new Event("rm-open-cookie-settings"))}>Cookie Settings</button>
           </div>
         </div>
       </div>
@@ -3196,6 +3225,9 @@ function CookieBanner() {
     } catch {
       setChoice("");
     }
+    const reopen = () => setChoice("");
+    window.addEventListener("rm-open-cookie-settings", reopen);
+    return () => window.removeEventListener("rm-open-cookie-settings", reopen);
   }, []);
 
   const updateConsent = (value) => {

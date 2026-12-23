@@ -1,4 +1,12 @@
 /* Focus and disclosure behavior without changing the established page layout. */
+.gallery-status {
+  align-items: center; background: rgba(3, 10, 12, 0.96); color: #eef4f6;
+  display: flex; inset: 0; justify-content: center; padding: 24px; position: fixed; z-index: 10001;
+}
+.gallery-status > div { max-width: 30rem; text-align: center; }
+.gallery-status p { font-size: 1rem; line-height: 1.6; }
+.gallery-status button { background: #102427; border: 1px solid #89d9df; border-radius: 6px; color: #eef4f6; cursor: pointer; font: inherit; min-height: 44px; padding: 10px 20px; }
+.gallery-status button:focus-visible { outline: 2px solid #91dce5; outline-offset: 4px; }
 .skip-link {
   position: fixed;
   top: 8px;
